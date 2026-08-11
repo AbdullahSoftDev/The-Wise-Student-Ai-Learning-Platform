@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <title>TWS AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!--
+      FIX: Removed esm.sh importmap.
+      esm.sh loads modules from a remote CDN on every page load.
+      When the browser tab is suspended and returned, those CDN connections
+      can be dropped or timed out, killing the entire React runtime.
+      Vite handles all bundling locally — no remote module loading needed.
+    -->
+
+    <style>
+      :root { --vh: 1vh; }
+
+      html, body {
+        background: #080a0f;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        height: calc(var(--vh, 1vh) * 100);
+        overflow: hidden;
+      }
+
+      #root {
+        height: 100%;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      /* Custom Scrollbar */
+      .custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: #0f1115; border-radius: 4px; }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; border: 2px solid #0f1115; }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+      .glass-card {
+        background: rgba(10, 12, 16, 0.8);
+        backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      @media (min-width: 1024px) {
+        .learning-path-desktop-scaling {
+          zoom: 0.9;
+          -moz-transform: scale(0.9);
+          -moz-transform-origin: top center;
+        }
+      }
+
+      .animated-border-wrapper {
+        position: relative;
+        padding: 2px;
+        overflow: hidden;
+        border-radius: 3.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transform: translateZ(0);
+      }
+      .animated-border-wrapper::before {
+        content: '';
+        position: absolute;
+        width: 150%;
+        height: 150%;
+        background: conic-gradient(transparent, transparent, transparent, #06b6d4, #3b82f6, transparent);
+        animation: rotate 4s linear infinite;
+        will-change: transform;
+        backface-visibility: hidden;
+        transform: translateZ(0);
+      }
+      @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      .login-container-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 100%;
+        min-height: calc(var(--vh, 1vh) * 100);
+        flex-shrink: 0;
+        transform: scale(0.85);
+        transform-origin: center center;
+      }
+      @media (max-width: 640px) {
+        .login-container-wrap { transform: none; padding: 1rem; }
+      }
+
+      @keyframes xp-burst {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-120px) scale(1.6); opacity: 0; }
+      }
+      .animate-xp-burst { animation: xp-burst 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(5deg); }
+      }
+      .animate-float { animation: float 6s ease-in-out infinite; }
+
+      @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 0 20px rgba(6, 182, 212, 0.2); }
+        50% { box-shadow: 0 0 50px rgba(6, 182, 212, 0.5); }
+      }
+      .glow-pulse { animation: pulse-glow 4s ease-in-out infinite; }
+
+      @keyframes slide-up {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-slide-up { animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+      @keyframes fade-in {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in { animation: fade-in 0.3s ease forwards; }
+
+      @keyframes gradient-flow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      .bg-moving-gradient {
+        background: linear-gradient(-45deg, #080a0f, #0f172a, #1a1625, #080a0f);
+        background-size: 400% 400%;
+        animation: gradient-flow 15s ease infinite;
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-6px); }
+        40% { transform: translateX(6px); }
+        60% { transform: translateX(-4px); }
+        80% { transform: translateX(4px); }
+      }
+      .animate-shake { animation: shake 0.4s ease; }
+
+      @keyframes gradient-x {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+      .animate-gradient-x {
+        background-size: 200% auto;
+        animation: gradient-x 3s linear infinite;
+      }
+    </style>
+  </head>
+  <body class="bg-moving-gradient overflow-hidden">
+    <div id="root"></div>
+
+    <script>
+      // FIX: Keep --vh updated on resize (mobile browser chrome changes)
+      const setVh = () => {
+        document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
+      };
+      window.addEventListener('load', setVh);
+      window.addEventListener('resize', setVh);
+      setVh();
+
+      // FIX: Prevent tab-switch from killing the app
+      // Some browsers throttle or terminate JS execution in background tabs.
+      // This keeps a minimal heartbeat so the tab stays "alive"
+      let heartbeatInterval = null;
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          // Tab hidden — start heartbeat to keep JS context alive
+          if (!heartbeatInterval) {
+            heartbeatInterval = setInterval(() => {
+              // Minimal work to keep browser from GC-ing the JS context
+              window._twsai_heartbeat = Date.now();
+            }, 10000);
+          }
+        } else {
+          // Tab visible — stop heartbeat
+          if (heartbeatInterval) {
+            clearInterval(heartbeatInterval);
+            heartbeatInterval = null;
+          }
+        }
+      });
+    </script>
+
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
