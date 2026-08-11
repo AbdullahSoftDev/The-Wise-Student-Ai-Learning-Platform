@@ -1,4 +1,17 @@
+<div align="center">
+  <img
+    src="https://raw.githubusercontent.com/AbdullahSoftDev/Pictures/main/TWS-AI.png"
+    alt="TWS AI — The Wise Student"
+    width="100%"
+  />
+</div>
+
+<br>
+<div align="center">
+    
 # 🧠 TWS AI — The Wise Student
+
+</div>
 
 <div align="center">
 
