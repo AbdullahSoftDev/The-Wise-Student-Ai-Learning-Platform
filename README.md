@@ -106,18 +106,18 @@ TWS AI combines the learning experience with a development environment so studen
 
 Turn ideas and explanations into visual diagrams.
 
-Users can describe a concept naturally and TWS AI can generate **Mermaid-based diagrams** to visualize it.
+Users can describe a concept naturally, and TWS AI can generate **Mermaid-based diagrams** to visualize it.
 
 ### Example
 
-```text
-"Explain how a client communicates with a backend API"
-```
+**Prompt:**
 
-⬇️
+> "Explain how a client communicates with a backend API"
+
+**Generated Diagram:**
 
 ```mermaid
-graph LR
+flowchart LR
     A[Client] --> B[API]
     B --> C[Backend]
     C --> D[Database]
