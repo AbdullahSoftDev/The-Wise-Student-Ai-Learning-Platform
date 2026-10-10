@@ -17,6 +17,8 @@
 
 **An AI-powered cognitive learning platform built to make studying smarter, more interactive, and personalized.**
 
+The Wise Student (TWS AI) explores personalized learning, AI-assisted study tools, and interactive educational experiences designed to support students with a more engaging digital learning workflow.
+
 [![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-TWS_AI-6366f1?style=for-the-badge)](https://twsai.netlify.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github)](https://github.com/AbdullahSoftDev/The-Wise-Student-Ai-Learning-Platform)
 [![React](https://img.shields.io/badge/React_19-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)](https://react.dev/)
